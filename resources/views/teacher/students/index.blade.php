@@ -30,7 +30,7 @@
         </div>
         <div class="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur">
             <p class="text-sm text-slate-400">Avg Performance</p>
-            <p class="mt-2 text-3xl font-black text-emerald-400">{{ number_format($studentStats['improvement'] ?? 0, 1) }}%</p>
+            <p class="mt-2 text-3xl font-black text-emerald-400">{{ number_format($studentStats['averagePerformance'] ?? 0, 1) }}%</p>
         </div>
         <div class="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-xl backdrop-blur">
             <p class="text-sm text-slate-400">Current Class</p>

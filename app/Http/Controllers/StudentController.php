@@ -132,13 +132,10 @@ class StudentController extends Controller
         $subjects = DB::table('subjects')->select('id', 'name')->orderBy('name')->get();
 
         $statusCounts = $slowLearnerService->buildDashboard();
-        $improvement = 0;
+        $averagePerformance = 0;
 
-        if (count($students) > 0) {
-            $monthlyValues = collect($students->items())->pluck('performance_score')->filter()->values();
-            if ($monthlyValues->count() >= 2) {
-                $improvement = round((float) ($monthlyValues->last() - $monthlyValues->first()), 1);
-            }
+        if ($rows->isNotEmpty()) {
+            $averagePerformance = round((float) $rows->avg('performance_score'), 1);
         }
 
         // Select the appropriate view based on route
@@ -158,7 +155,7 @@ class StudentController extends Controller
             'studentStats' => [
                 'total' => $students->total(),
                 'slowLearners' => $statusCounts['slowLearnerCount'],
-                'improvement' => $improvement,
+                'averagePerformance' => $averagePerformance,
             ],
             'routeBase' => $routeBase,
         ]);
