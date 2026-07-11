@@ -10,12 +10,6 @@
 @endphp
 
 <div class="space-y-8 pb-8 animate-fade-in">
-    {{-- AI Status Indicators --}}
-    <div id="teacher-ai-status" class="space-y-2">
-        <x-ai-indicator label="Scanning student risk data..."      color="indigo" :hide-after-ms="1800" />
-        <x-ai-indicator label="Analysing intervention impact..."   color="teal"   :hide-after-ms="2600" />
-        <x-ai-indicator label="Loading capacity metrics..."        color="amber"  :hide-after-ms="3200" />
-    </div>
 
     <!-- Top Hero Header Section -->
     <section class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top_right,_rgba(14,165,233,0.18),_transparent_35%),linear-gradient(135deg,rgba(2,6,23,0.96),rgba(15,23,42,0.9))] p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-xl sm:p-8">

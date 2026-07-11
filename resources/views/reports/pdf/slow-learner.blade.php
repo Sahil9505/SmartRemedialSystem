@@ -1,9 +1,3 @@
-<html>
-<body>
-    <h1>Slow Learner Report</h1>
-    <p>Placeholder PDF for slow learner report.</p>
-</body>
-</html>
 @extends('reports.pdf.layout')
 
 @section('content')
@@ -13,32 +7,38 @@
     <p class="subtitle">Average score: {{ number_format($averageScore, 1) }}% · {{ $totalStudents }} students tracked</p>
 </div>
 
-<div class="panel">
-    <table>
-        <thead>
-            <tr>
-                <th>Student</th>
-                <th>Marks</th>
-                <th>Attendance</th>
-                <th>Assignments</th>
-                <th>Score</th>
-                <th>Status</th>
-                <th>Weak subjects</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($rows as $student)
+@if (! empty($rows))
+    <div class="panel">
+        <table>
+            <thead>
                 <tr>
-                    <td>{{ $student['student_name'] }}</td>
-                    <td>{{ number_format($student['marks'], 1) }}%</td>
-                    <td>{{ number_format($student['attendance'], 1) }}%</td>
-                    <td>{{ number_format($student['assignments'], 1) }}%</td>
-                    <td>{{ number_format($student['score'], 1) }}%</td>
-                    <td>{{ $student['status'] }}</td>
-                    <td>{{ $student['weak_subject_text'] }}</td>
+                    <th>Student</th>
+                    <th>Marks</th>
+                    <th>Attendance</th>
+                    <th>Assignments</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Weak subjects</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach ($rows as $student)
+                    <tr>
+                        <td>{{ $student['student_name'] }}</td>
+                        <td>{{ number_format($student['marks'], 1) }}%</td>
+                        <td>{{ number_format($student['attendance'], 1) }}%</td>
+                        <td>{{ number_format($student['assignments'], 1) }}%</td>
+                        <td>{{ number_format($student['score'], 1) }}%</td>
+                        <td>{{ $student['status'] }}</td>
+                        <td>{{ $student['weak_subject_text'] }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+@else
+    <div class="panel">
+        <p class="subtitle">No slow learner records are available for this report.</p>
+    </div>
+@endif
 @endsection

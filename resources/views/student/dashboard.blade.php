@@ -5,13 +5,6 @@
 @section('content')
 <div class="space-y-8 pb-8 animate-fade-in">
 
-    {{-- AI Status Indicators: auto-hide after load --}}
-    <div id="student-ai-status" class="space-y-2">
-        <x-ai-indicator label="Analyzing learning profile..."  color="teal"   :hide-after-ms="2000" />
-        <x-ai-indicator label="Generating recommendations..."  color="indigo" :hide-after-ms="2800" />
-        <x-ai-indicator label="Building capacity plan..."       color="amber"  :hide-after-ms="3400" />
-    </div>
-
     <!-- Conditional Password Change Banner (Required for test compatibility) -->
     @if(auth()->user()->must_change_password)
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-3xl border border-rose-500/20 bg-rose-500/10 p-5 text-rose-300 shadow-xl backdrop-blur-md">

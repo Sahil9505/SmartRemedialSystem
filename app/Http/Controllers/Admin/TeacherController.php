@@ -7,11 +7,9 @@ use App\Http\Requests\StoreTeacherRequest;
 use App\Http\Requests\UpdateTeacherRequest;
 use App\Models\Teacher;
 use App\Models\User;
-use App\Services\CredentialProvisioningService;
 use App\Services\ActivityLogService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class TeacherController extends Controller
@@ -41,19 +39,17 @@ class TeacherController extends Controller
         return view('admin.teachers.create');
     }
 
-    public function store(StoreTeacherRequest $request, ActivityLogService $logs, CredentialProvisioningService $provisioning)
+    public function store(StoreTeacherRequest $request, ActivityLogService $logs)
     {
         $data = $request->validated();
-        $passwordSet = !empty($data['password']);
-        $password = $passwordSet ? Hash::make($data['password']) : Hash::make(Str::random(32));
 
         $teacher = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'role' => User::ROLE_TEACHER,
-            'password' => $password,
+            'password' => Hash::make($data['password']),
             'email_verified_at' => now(),
-            'must_change_password' => !$passwordSet,
+            'must_change_password' => false,
             'profile_completed' => false,
         ]);
 
@@ -63,16 +59,9 @@ class TeacherController extends Controller
             'department' => $data['department'] ?? null,
         ]);
 
-        if (!$passwordSet) {
-            $provisioning->sendSetupLink($teacher);
-            $message = 'Teacher created and setup email sent successfully.';
-        } else {
-            $message = 'Teacher created successfully with the specified password.';
-        }
-
         $logs->record('teacher.created', $teacher, ['email' => $teacher->email], $request);
 
-        return redirect()->route('admin.teachers.index')->with('success', $message);
+        return redirect()->route('admin.teachers.index')->with('success', 'Teacher created successfully.');
     }
 
     public function edit(User $teacher): View
@@ -118,17 +107,7 @@ class TeacherController extends Controller
         return redirect()->route('admin.teachers.index')->with('success', 'Teacher updated successfully.');
     }
 
-    public function resendSetupLink(User $teacher, Request $request, ActivityLogService $logs, CredentialProvisioningService $provisioning)
-    {
-        abort_if($teacher->role !== User::ROLE_TEACHER, 404);
-        abort_unless(is_null($teacher->last_login_at), 403, 'Teacher has already logged in.');
 
-        $provisioning->resendLink($teacher);
-
-        $logs->record('teacher.resend_setup_link', $teacher, ['email' => $teacher->email], $request);
-
-        return redirect()->route('admin.teachers.index')->with('success', 'Setup link resent successfully.');
-    }
 
     public function destroy(User $teacher, Request $request, ActivityLogService $logs)
     {

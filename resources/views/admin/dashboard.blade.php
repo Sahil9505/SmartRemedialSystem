@@ -4,12 +4,6 @@
 
 @section('content')
 <div class="space-y-8 pb-8 animate-fade-in">
-    {{-- Admin AI Status Indicators --}}
-    <div id="admin-ai-status" class="space-y-2">
-        <x-ai-indicator label="Aggregating institution metrics..." color="indigo" :hide-after-ms="1600" />
-        <x-ai-indicator label="Computing risk distribution..."     color="rose"   :hide-after-ms="2400" />
-        <x-ai-indicator label="Generating department heatmap..."   color="teal"   :hide-after-ms="3000" />
-    </div>
 
     <!-- Top Command Deck Header -->
     <section class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_top_right,_rgba(56,189,248,0.18),_transparent_35%),linear-gradient(135deg,rgba(2,6,23,0.96),rgba(15,23,42,0.9))] p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-xl sm:p-8">

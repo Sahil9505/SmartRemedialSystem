@@ -14,7 +14,7 @@
     <!-- Styles / Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans selection:bg-sky-500 selection:text-white antialiased overflow-x-hidden" x-data="{ showRegisterModal: false, modalRole: 'student', mobileMenuOpen: false }">
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-sky-500 selection:text-white antialiased overflow-x-hidden" x-data="{ mobileMenuOpen: false }">
 
     <!-- Sticky Glass Navbar -->
     <nav class="sticky top-0 z-50 w-full border-b border-slate-900 bg-slate-950/75 backdrop-blur-md transition-all duration-300">
@@ -47,9 +47,9 @@
                         <a href="{{ route('login') }}" class="rounded-lg border border-slate-800 px-4 py-2 text-sm font-medium text-slate-300 hover:border-slate-700 hover:text-white transition duration-200">
                             Log in
                         </a>
-                        <button @click="showRegisterModal = true; modalRole = 'student'" class="rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-lg hover:from-sky-400 hover:to-indigo-500 transition duration-200 transform hover:scale-105 active:scale-95">
+                        <a href="{{ route('register', ['role' => 'student']) }}" class="rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-lg hover:from-sky-400 hover:to-indigo-500 transition duration-200 transform hover:scale-105 active:scale-95">
                             Register
-                        </button>
+                        </a>
                     @endauth
                 </div>
 
@@ -88,9 +88,9 @@
                         <a href="{{ route('login') }}" class="block w-full text-center rounded-lg border border-slate-800 px-4 py-2 text-base font-medium text-slate-300 hover:border-slate-700 hover:text-white transition duration-200">
                             Log in
                         </a>
-                        <button @click="showRegisterModal = true; modalRole = 'student'; mobileMenuOpen = false" class="block w-full text-center rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-base font-medium text-white shadow-lg hover:from-sky-400 hover:to-indigo-500 transition duration-200">
+                        <a href="{{ route('register', ['role' => 'student']) }}" @click="mobileMenuOpen = false" class="block w-full text-center rounded-lg bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-2 text-base font-medium text-white shadow-lg hover:from-sky-400 hover:to-indigo-500 transition duration-200">
                             Register
-                        </button>
+                        </a>
                     </div>
                 @endauth
             </div>
@@ -126,12 +126,12 @@
 
             <!-- CTAs -->
             <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
-                <button @click="showRegisterModal = true; modalRole = 'student'" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-8 py-4 text-base font-semibold text-white shadow-xl hover:from-sky-400 hover:to-indigo-500 focus:outline-none transition duration-350 transform hover:-translate-y-0.5">
+                <a href="{{ route('register', ['role' => 'student']) }}" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-8 py-4 text-base font-semibold text-white shadow-xl hover:from-sky-400 hover:to-indigo-500 focus:outline-none transition duration-350 transform hover:-translate-y-0.5">
                     Register as Student
-                </button>
-                <button @click="showRegisterModal = true; modalRole = 'teacher'" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 px-8 py-4 text-base font-semibold text-slate-200 shadow-sm backdrop-blur hover:border-slate-700 hover:bg-slate-800 hover:text-white transition duration-350 transform hover:-translate-y-0.5">
+                </a>
+                <a href="{{ route('register', ['role' => 'teacher']) }}" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 px-8 py-4 text-base font-semibold text-slate-200 shadow-sm backdrop-blur hover:border-slate-700 hover:bg-slate-800 hover:text-white transition duration-350 transform hover:-translate-y-0.5">
                     Register as Teacher
-                </button>
+                </a>
             </div>
 
             <!-- Subtle Link -->
@@ -509,74 +509,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Alpine.js Guided Institutional Registration Modal -->
-    <div x-show="showRegisterModal" class="fixed inset-0 z-50 overflow-y-auto" style="display: none;" x-transition:enter="transition ease-out duration-350" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" aria-modal="true" role="dialog">
-        <!-- Backdrop blur -->
-        <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" @click="showRegisterModal = false"></div>
-
-        <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
-            <div x-show="showRegisterModal" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" class="relative transform overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-6 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:p-8" @click.away="showRegisterModal = false">
-                <!-- Close button -->
-                <button @click="showRegisterModal = false" class="absolute top-4 right-4 rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-
-                <!-- Modal Heading -->
-                <div class="mb-6">
-                    <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 mb-4">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-white">Institutional Access Only</h3>
-                    <p class="mt-2 text-sm text-slate-400">
-                        To maintain academic integrity and support secure student-teacher portals, Uplift operates via administrative provisioning.
-                    </p>
-                </div>
-
-                <!-- Dynamic Role Guide -->
-                <div class="space-y-4 rounded-xl bg-slate-950 p-4 border border-slate-800">
-                    <div class="flex gap-4 border-b border-slate-800 pb-3">
-                        <button @click="modalRole = 'student'" :class="modalRole === 'student' ? 'text-sky-400 font-semibold border-b-2 border-sky-400 pb-2' : 'text-slate-500 hover:text-slate-300 pb-2'" class="text-sm transition">Student Registration</button>
-                        <button @click="modalRole = 'teacher'" :class="modalRole === 'teacher' ? 'text-sky-400 font-semibold border-b-2 border-sky-400 pb-2' : 'text-slate-500 hover:text-slate-300 pb-2'" class="text-sm transition">Teacher Registration</button>
-                    </div>
-
-                    <!-- Student Message -->
-                    <div x-show="modalRole === 'student'" class="space-y-3">
-                        <h4 class="text-sm font-semibold text-white">How to register as a Student:</h4>
-                        <ol class="list-decimal list-inside text-xs text-slate-400 space-y-2">
-                            <li>Ask your teacher or school administrator for your unique enrollment code.</li>
-                            <li>Once provisioned, you will receive an invitation email containing your official login credentials.</li>
-                            <li>Enter these credentials on the <a href="{{ route('login') }}" class="text-sky-400 hover:underline">login page</a> to start your learning path.</li>
-                        </ol>
-                    </div>
-
-                    <!-- Teacher Message -->
-                    <div x-show="modalRole === 'teacher'" class="space-y-3" style="display: none;">
-                        <h4 class="text-sm font-semibold text-white">How to register as a Teacher:</h4>
-                        <ol class="list-decimal list-inside text-xs text-slate-400 space-y-2">
-                            <li>Submit your credentials to your institution's main administrative hub.</li>
-                            <li>The IT administrator will create your educator profile and link you to your courses.</li>
-                            <li>Check your school inbox for your temporary activation password, then proceed to log in.</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <!-- Modal Actions -->
-                <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                    <a href="#contact" @click="showRegisterModal = false" class="w-full sm:flex-1 text-center rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:from-sky-400 hover:to-indigo-500 transition duration-200">
-                        Contact Support / Request Set Up
-                    </a>
-                    <a href="{{ route('login') }}" class="w-full sm:w-auto text-center rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-300 hover:border-slate-700 hover:text-white transition duration-200">
-                        Go to Log In
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
 
 </body>
 </html>

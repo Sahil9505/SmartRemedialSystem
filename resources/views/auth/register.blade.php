@@ -3,7 +3,7 @@
 @section('content')
 <div 
     x-data="{ 
-        role: '{{ old('role', 'student') }}', 
+        role: '{{ old('role', $defaultRole ?? 'student') }}', 
         loading: false 
     }"
     class="relative min-h-screen flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(14,165,233,0.15),_transparent_45%),linear-gradient(135deg,_#030712_0%,_#0b1329_50%,_#030712_100%)] px-4 py-12 sm:px-6 lg:px-8"
@@ -20,29 +20,44 @@
     </div>
 
     <!-- Center Card Container -->
-    <div class="relative w-full max-w-[500px] z-10 transition-all duration-300">
-        
-        <!-- Branding Logo & Header -->
-        <div class="mb-6 text-center">
-            <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/20 mb-4 ring-1 ring-white/15">
+    <div class="relative z-10 grid w-full max-w-6xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-slate-950/45 p-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:p-10">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/20 mb-5 ring-1 ring-white/15">
                 <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
                 </svg>
             </div>
-            
-            <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+
+            <p class="text-xs font-semibold uppercase tracking-[0.35em] text-sky-300">Create your account</p>
+            <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Join Uplift
             </h1>
-            <p class="mt-2 text-sm text-slate-400">
-                Create your account to start managing learning gaps.
+            <p class="mt-3 max-w-xl text-sm leading-7 text-slate-400">
+                Set up a student or teacher account and start using the platform with the correct role from the first screen.
             </p>
+
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl border border-white/[0.08] bg-slate-950/40 p-4">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500">Students</p>
+                    <p class="mt-2 text-sm font-semibold text-white">Register with class and roll number details.</p>
+                    <p class="mt-2 text-xs leading-6 text-slate-400">Use the student tab to create the right account structure for learning analytics.</p>
+                </div>
+                <div class="rounded-2xl border border-white/[0.08] bg-slate-950/40 p-4">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-500">Teachers</p>
+                    <p class="mt-2 text-sm font-semibold text-white">Register with employee code and department.</p>
+                    <p class="mt-2 text-xs leading-6 text-slate-400">Use the teacher tab to create a teaching profile connected to the school workspace.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 rounded-2xl border border-sky-500/20 bg-sky-500/10 p-4 text-sm text-sky-100">
+                You can switch roles before submitting. The page will keep the selected tab and validate the matching fields.
+            </div>
         </div>
 
-        <!-- Glassmorphism Card -->
-        <div class="overflow-hidden rounded-3xl border border-white/[0.08] bg-slate-950/40 p-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+        <div class="overflow-hidden rounded-[2rem] border border-white/[0.08] bg-slate-950/40 p-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:p-10">
             
             <!-- Role Selector Cards (Toggle layout) -->
-            <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="grid grid-cols-2 gap-4 mb-8">
                 <!-- Student Card Toggle -->
                 <button 
                     type="button" 
@@ -131,7 +146,7 @@
                             id="class_name" 
                             name="class_name" 
                             value="{{ old('class_name') }}"
-                            ::required="role === 'student'"
+                            x-bind:required="role === 'student'"
                             class="w-full rounded-xl border border-white/[0.08] bg-slate-950/60 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition duration-200 focus:border-sky-400/50 focus:ring-4 focus:ring-sky-500/10"
                             placeholder="Grade 10 / B.Tech 3rd Year"
                         >
@@ -149,7 +164,7 @@
                             id="roll_number" 
                             name="roll_number" 
                             value="{{ old('roll_number') }}"
-                            ::required="role === 'student'"
+                            x-bind:required="role === 'student'"
                             class="w-full rounded-xl border border-white/[0.08] bg-slate-950/60 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition duration-200 focus:border-sky-400/50 focus:ring-4 focus:ring-sky-500/10"
                             placeholder="e.g. 10245"
                         >
@@ -170,7 +185,7 @@
                             id="employee_code" 
                             name="employee_code" 
                             value="{{ old('employee_code') }}"
-                            ::required="role === 'teacher'"
+                            x-bind:required="role === 'teacher'"
                             class="w-full rounded-xl border border-white/[0.08] bg-slate-950/60 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition duration-200 focus:border-indigo-400/50 focus:ring-4 focus:ring-indigo-500/10"
                             placeholder="e.g. EMP-9921"
                         >
@@ -188,7 +203,7 @@
                             id="department" 
                             name="department" 
                             value="{{ old('department') }}"
-                            ::required="role === 'teacher'"
+                            x-bind:required="role === 'teacher'"
                             class="w-full rounded-xl border border-white/[0.08] bg-slate-950/60 px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition duration-200 focus:border-indigo-400/50 focus:ring-4 focus:ring-indigo-500/10"
                             placeholder="e.g. Computer Science"
                         >

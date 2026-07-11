@@ -106,12 +106,6 @@
                                 </svg>
                                 <span>Dashboard</span>
                             </a>
-                            <a href="{{ route('profile.edit') }}" class="flex items-center space-x-3 rounded-xl px-3 py-2 text-sm font-semibold transition {{ request()->routeIs('profile.*') ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20' : 'text-slate-400 hover:bg-white/5 hover:text-white border border-transparent' }}">
-                                <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19a3 3 0 11-6 0 3 3 0 016 0zM12 14.25a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
-                                </svg>
-                                <span>Profile</span>
-                            </a>
                         </div>
                     </div>
 

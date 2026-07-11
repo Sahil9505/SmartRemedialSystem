@@ -80,12 +80,6 @@
                                 <td class="text-slate-500 text-xs">{{ $teacher->created_at?->format('M d, Y') }}</td>
                                 <td>
                                     <div class="flex justify-end items-center gap-1.5">
-                                        @if(is_null($teacher->last_login_at))
-                                            <form method="POST" action="{{ route('admin.teachers.resend-setup-link', $teacher) }}" class="inline">
-                                                @csrf
-                                                <button class="rounded-lg border border-amber-500/20 bg-amber-500/8 hover:bg-amber-500/15 px-3 py-1.5 text-[11px] font-semibold text-amber-300 transition" type="submit">Resend Link</button>
-                                            </form>
-                                        @endif
                                         <a href="{{ route('admin.teachers.edit', $teacher) }}" class="rounded-lg border border-indigo-500/20 bg-indigo-500/8 hover:bg-indigo-500/15 px-3 py-1.5 text-[11px] font-semibold text-indigo-300 transition">Edit</a>
                                         <form method="POST" action="{{ route('admin.teachers.destroy', $teacher) }}" onsubmit="return confirm('Delete this teacher account?');" class="inline">
                                             @csrf @method('DELETE')

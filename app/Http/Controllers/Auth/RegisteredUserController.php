@@ -19,9 +19,17 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('auth.register');
+        $role = $request->query('role', User::ROLE_STUDENT);
+
+        if (! in_array($role, [User::ROLE_STUDENT, User::ROLE_TEACHER], true)) {
+            $role = User::ROLE_STUDENT;
+        }
+
+        return view('auth.register', [
+            'defaultRole' => $role,
+        ]);
     }
 
     /**

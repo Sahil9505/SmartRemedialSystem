@@ -22,7 +22,7 @@ class StoreTeacherRequest extends FormRequest
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'employee_code' => ['required', 'string', 'max:50', 'unique:teachers,employee_code'],
             'department' => ['nullable', 'string', 'max:255'],
-            'password' => ['nullable', 'string', 'min:8'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
 }

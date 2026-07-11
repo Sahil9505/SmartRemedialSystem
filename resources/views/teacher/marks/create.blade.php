@@ -37,13 +37,13 @@
                 Select Assessment Settings
             </h3>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 xl:gap-6">
                 <!-- Step 1: Select Subject -->
-                <div class="space-y-2">
-                    <label class="block text-slate-300 text-xs font-bold uppercase tracking-wider">
+                <div class="space-y-2 min-w-0">
+                    <label class="block text-slate-300 text-[11px] font-bold uppercase tracking-[0.18em] leading-4 whitespace-nowrap">
                         Step 1: Subject <span class="text-red-400">*</span>
                     </label>
-                    <select name="subject_id" id="subject_id" required class="w-full bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 transition">
+                    <select name="subject_id" id="subject_id" required class="w-full min-w-0 bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 text-sm focus:outline-none focus:border-cyan-400 transition">
                         <option value="">-- Choose Subject --</option>
                         @foreach ($subjects as $sub)
                             <option value="{{ $sub->id }}" @selected((string)$subject_id === (string)$sub->id)>
@@ -54,11 +54,11 @@
                 </div>
 
                 <!-- Step 2: Select Class -->
-                <div class="space-y-2">
-                    <label class="block text-slate-300 text-xs font-bold uppercase tracking-wider">
+                <div class="space-y-2 min-w-0">
+                    <label class="block text-slate-300 text-[11px] font-bold uppercase tracking-[0.18em] leading-4 whitespace-nowrap">
                         Step 2: Class <span class="text-red-400">*</span>
                     </label>
-                    <select name="class_name" id="class_name" required {{ !$subject_id ? 'disabled' : '' }} class="w-full bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
+                    <select name="class_name" id="class_name" required {{ !$subject_id ? 'disabled' : '' }} class="w-full min-w-0 bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 text-sm focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
                         <option value="">-- Choose Class --</option>
                         @foreach ($classes as $classOpt)
                             <option value="{{ $classOpt }}" @selected($class_name === $classOpt)>
@@ -69,11 +69,11 @@
                 </div>
 
                 <!-- Step 3: Assessment Type -->
-                <div class="space-y-2">
-                    <label class="block text-slate-300 text-xs font-bold uppercase tracking-wider">
+                <div class="space-y-2 min-w-0">
+                    <label class="block text-slate-300 text-[11px] font-bold uppercase tracking-[0.18em] leading-4 whitespace-nowrap">
                         Step 3: Assessment Type <span class="text-red-400">*</span>
                     </label>
-                    <select name="assessment_type" id="assessment_type" required {{ !$class_name ? 'disabled' : '' }} class="w-full bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
+                    <select name="assessment_type" id="assessment_type" required {{ !$class_name ? 'disabled' : '' }} class="w-full min-w-0 bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 text-sm focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
                         <option value="">-- Choose Type --</option>
                         @foreach (['Quiz', 'Assignment', 'Mid Semester', 'Practical', 'Final Exam', 'Diagnostic Test', 'Remedial Assessment'] as $typeOpt)
                             <option value="{{ $typeOpt }}" @selected($assessment_type === $typeOpt)>
@@ -84,29 +84,28 @@
                 </div>
 
                 <!-- Step 3 (Ext): Assessment Title -->
-                <div class="space-y-2">
-                    <label class="block text-slate-300 text-xs font-bold uppercase tracking-wider">
-                        Step 3 (Ext): Title/No. <span class="text-red-400">*</span>
+                <div class="space-y-2 min-w-0">
+                    <label class="block text-slate-300 text-[11px] font-bold uppercase tracking-[0.18em] leading-4 whitespace-nowrap">
+                        Step 4: Title / No. <span class="text-red-400">*</span>
                     </label>
-                    <input type="text" name="assessment_title" id="assessment_title" required value="{{ $assessment_title }}" placeholder="e.g. Quiz 1" {{ !$assessment_type ? 'disabled' : '' }} class="w-full bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
-                </div>
-
-                <!-- Step 4: Max Marks -->
-                <div class="space-y-2">
-                    <label class="block text-slate-300 text-xs font-bold uppercase tracking-wider">
-                        Step 4: Max Marks <span class="text-red-400">*</span>
-                    </label>
-                    <input type="number" name="max_marks" id="max_marks" required min="1" step="0.5" value="{{ $max_marks }}" placeholder="e.g. 100" {{ !$assessment_title ? 'disabled' : '' }} class="w-full bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
+                    <input type="text" name="assessment_title" id="assessment_title" required value="{{ $assessment_title }}" placeholder="e.g. Quiz 1" {{ !$assessment_type ? 'disabled' : '' }} class="w-full min-w-0 bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 text-sm focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
                 </div>
             </div>
 
             <!-- Date selection (optional) -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                <div class="space-y-2">
-                    <label class="block text-slate-300 text-xs font-bold uppercase tracking-wider">
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_260px] gap-4 items-end pt-2">
+                <div class="space-y-2 min-w-0">
+                    <label class="block text-slate-300 text-[11px] font-bold uppercase tracking-[0.18em] leading-4 whitespace-nowrap">
                         Assessment Date
                     </label>
-                    <input type="date" name="recorded_at" id="recorded_at" value="{{ request('recorded_at', date('Y-m-d')) }}" class="w-full bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 focus:outline-none focus:border-cyan-400 transition">
+                    <input type="date" name="recorded_at" id="recorded_at" value="{{ request('recorded_at', date('Y-m-d')) }}" class="w-full min-w-0 bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 text-sm focus:outline-none focus:border-cyan-400 transition">
+                </div>
+
+                <div class="space-y-2 min-w-0">
+                    <label class="block text-slate-300 text-[11px] font-bold uppercase tracking-[0.18em] leading-4 whitespace-nowrap">
+                        Step 5: Max Marks <span class="text-red-400">*</span>
+                    </label>
+                    <input type="number" name="max_marks" id="max_marks" required min="1" step="0.5" value="{{ $max_marks }}" placeholder="e.g. 100" {{ !$assessment_title ? 'disabled' : '' }} class="w-full min-w-0 bg-slate-900 border border-white/10 text-white rounded-2xl py-3 px-4 text-sm focus:outline-none focus:border-cyan-400 transition disabled:opacity-50">
                 </div>
                 
                 @if($mode === 'edit')
@@ -114,11 +113,16 @@
                 @endif
 
                 <div class="flex items-end justify-end">
-                    <button type="submit" id="load-students-btn" class="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 px-8 py-3.5 font-bold text-white shadow-lg transition">
-                        <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3m0 0l3 3m-3-3v12" />
-                        </svg>
-                        Load Students
+                    <button type="submit" id="load-students-btn" class="w-full inline-flex items-center justify-center gap-3 rounded-2xl border border-sky-400/20 bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 px-6 py-3.5 font-semibold text-white shadow-[0_18px_40px_rgba(14,165,233,0.22)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(14,165,233,0.3)] focus:outline-none focus:ring-2 focus:ring-cyan-300/40">
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/10">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3-3m0 0l3 3m-3-3v12" />
+                            </svg>
+                        </span>
+                        <span class="flex flex-col items-start leading-tight">
+                            <span class="text-sm font-bold">Load Students</span>
+                            <span class="text-[11px] font-medium text-cyan-100/80">Build the class list below</span>
+                        </span>
                     </button>
                 </div>
             </div>

@@ -4,12 +4,6 @@
 
 @section('content')
 <div class="space-y-8 pb-8">
-        {{-- AI indicators --}}
-        <div class="space-y-2">
-            <x-ai-indicator label="Generating recommendations..."         color="indigo" :hide-after-ms="1800" />
-            <x-ai-indicator label="Computing improvement priorities..."   color="teal"   :hide-after-ms="2600" />
-        </div>
-
         <!-- Performance Summary -->
         <div class="grid gap-4 md:grid-cols-3">
             <div class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-slate-950/20 backdrop-blur">

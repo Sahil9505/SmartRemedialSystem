@@ -64,7 +64,6 @@ Route::middleware(['admin.guard', 'auth:admin', 'role:admin', 'first.login.setup
         Route::resource('teachers', AdminTeacherController::class)->except(['show']);
         Route::post('teachers/{teacher}/deactivate', [AdminTeacherController::class, 'deactivate'])->name('teachers.deactivate');
         Route::post('teachers/{teacher}/reset-password', [AdminTeacherController::class, 'resetPassword'])->name('teachers.reset-password');
-        Route::post('teachers/{teacher}/resend-setup-link', [AdminTeacherController::class, 'resendSetupLink'])->name('teachers.resend-setup-link');
 
         Route::get('/approvals', [\App\Http\Controllers\Admin\AdminApprovalController::class, 'index'])->name('approvals.index');
         Route::get('/approvals/{user}', [\App\Http\Controllers\Admin\AdminApprovalController::class, 'show'])->name('approvals.show');

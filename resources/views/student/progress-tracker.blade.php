@@ -4,14 +4,6 @@
 
 @section('content')
 <div class="space-y-6 pb-8">
-
-    {{-- AI loading indicator --}}
-    <x-ai-indicator
-        label="Tracking academic progress..."
-        color="teal"
-        :hide-after-ms="2000"
-    />
-
         <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <article class="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-slate-950/20 backdrop-blur">
                 <p class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">Weekly improvement</p>

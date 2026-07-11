@@ -4,13 +4,6 @@
 
 @section('content')
 <div class="space-y-8 pb-8">
-    {{-- AI loading indicator --}}
-    <x-ai-indicator
-        label="Analyzing learning profile..."
-        color="teal"
-        :hide-after-ms="2200"
-    />
-
     <div class="rounded-[2rem] border border-white/10 bg-slate-900/60 p-6 shadow-2xl backdrop-blur-xl sm:p-8 relative overflow-hidden">
         <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(14,165,233,0.14),_transparent_35%)]"></div>
         <div class="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
